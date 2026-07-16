@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Consumers: imported by nlgcode "search" (via search/docsearch/readers.py shim)
+# and "redline" (planned, see pdf-ingestion-plan.md). Keep the compatibility
+# contract in readers-refactor-plan.md §3 in mind before changing public API.
+name = "readers"
+version = "1.0.0"
+description = "Shared file-reading primitives for nlgcode projects"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+pdf   = ["pypdf>=3.0.0"]
+docx  = ["python-docx>=0.8.11"]
+excel = ["openpyxl>=3.1.0"]
+full  = ["pypdf>=3.0.0", "python-docx>=0.8.11", "openpyxl>=3.1.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["readers*"]
